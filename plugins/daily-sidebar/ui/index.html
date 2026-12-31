@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两日会话</title>
+<style>/* styles */</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></symbol>
+  <symbol id="thread" viewBox="0 0 20 20"><path d="M4 4.5h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9L5 18v-2.5H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="find" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4 4"/></symbol>
+  <symbol id="reload" viewBox="0 0 20 20"><path d="M17 8a7 7 0 1 0 0 5M17 3v5h-5"/></symbol>
+  <symbol id="calendar" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="13" rx="2.5"/><path d="M6 2v5m8-5v5M3 9h14M6 13h3"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="heading">
+      <h1><svg aria-hidden="true"><use href="#calendar"/></svg>两日会话</h1>
+      <button id="all" type="button" disabled>全部展开</button>
+      <button id="refresh" type="button" aria-label="刷新列表" title="刷新列表">
+        <svg aria-hidden="true"><use href="#reload"/></svg>
+      </button>
+    </div>
+    <label class="search">
+      <svg aria-hidden="true"><use href="#find"/></svg>
+      <input id="query" type="search" aria-label="搜索项目或会话" placeholder="搜索项目或会话" autocomplete="off">
+    </label>
+  </header>
+  <div id="notice" role="status">正在读取会话…</div>
+  <div id="days"></div>
+</main>
+<script id="snapshot" type="application/json">/* data */</script>
+<script>/* bridge */</script>
+<script>/* app */</script>
+</body>
+</html>

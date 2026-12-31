@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "daily-sidebar",
+  "version": "1.1.0",
+  "description": "按最后更新时间整理本机 Codex 桌面会话，分为“今天”和“昨天”。",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "两日会话",
+        "shortDescription": "按今天和昨天查看最近会话",
+        "longDescription": "原生侧边栏按日期分区，每天按最后更新时间从新到旧排列。插件列表默认每天显示最近 3 条会话，可分别展开和收起。项目名随会话显示，支持搜索项目名或会话标题，点击标题即可回到原会话。保留原项目、置顶和其他自定义分区。",
+        "category": "Productivity",
+        "capabilities": ["Interactive", "Read"],
+        "logo": "./assets/calendar.svg",
+        "composerIcon": "./assets/calendar.svg",
+        "defaultPrompt": ["打开两日会话列表", "刷新今天和昨天的侧边栏会话", "预览两日会话分组"]
+      }
+    }
+  }
+}

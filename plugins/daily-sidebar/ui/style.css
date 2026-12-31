@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: var(--color-background-primary, light-dark(#fff, #1b1c1d));
+  --ink: var(--color-text-primary, light-dark(#202423, #f0f0ef));
+  --soft: var(--color-text-secondary, light-dark(#646c69, #abb5b1));
+  --line: light-dark(#e5e8e6, #393e3c);
+  --hover: light-dark(#f4f6f5, #2a302e);
+  --green: light-dark(#107563, #7bd7bc);
+  --wash: light-dark(#edf7f3, #203a33);
+  font: 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+* {box-sizing:border-box}
+body,h1,h2 {margin:0}
+body {padding:var(--insets,0)}
+main {max-width:1024px;margin:auto;padding:0 clamp(14px,4vw,40px) 48px}
+svg {width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.symbols {position:absolute;width:0;height:0}
+header {padding:clamp(14px,3vw,32px) 0 12px;position:sticky;z-index:1;top:0;background:var(--bg)}
+.heading,h1,h2,.search,button,.row {display:flex;align-items:center;gap:8px}
+h1 {font-weight:650;font-size:20px;margin-right:auto;letter-spacing:-.03em}
+h1 svg {width:23px;height:23px;color:var(--green)}
+button,input,a {color:inherit;font:inherit;background:transparent;border:0}
+button,.row {cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+button {font-size:13px;font-weight:500;min-height:32px;justify-content:center;color:var(--soft);padding:0 9px}
+button:disabled {cursor:default;opacity:.55}
+#refresh {padding:0;min-width:32px}
+.search {margin-top:18px;background:var(--hover);color:var(--soft);padding:0 12px;border-radius:10px;height:40px}
+input {width:100%;min-width:0;outline:none;padding:0;color:var(--ink)}
+input::placeholder {color:var(--soft)}
+button:focus-visible,.row:focus-visible,.search:focus-within {outline:2px solid var(--green);outline-offset:2px}
+#days {display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+section {min-width:0}
+h2 {margin:4px 0 6px;min-height:44px;padding:0 6px;border-bottom:1px solid var(--line)}
+.day-label {font-size:16px;font-weight:650;white-space:nowrap;color:var(--ink)}
+.day-toggle {width:calc(100% + 12px);margin:0 -6px;min-height:42px;justify-content:flex-start;padding:0 6px}
+.action {color:var(--green);margin-left:5px;white-space:nowrap}
+.chevron {width:14px;color:var(--green);transform:rotate(90deg);margin-left:-6px}
+[aria-expanded="true"] .chevron {transform:rotate(-90deg)}
+time,.count,.empty,#notice {font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;font-weight:400;white-space:nowrap}
+h2 .count {margin-left:auto}
+section:first-child .day-label {color:var(--green)}
+#notice {padding:12px 4px;white-space:normal}
+#notice:empty {display:none}
+.empty {margin:15px 5px}
+.row {min-height:43px;text-decoration:none;gap:10px;padding:5px 6px}
+.row svg {width:15px;color:var(--soft)}
+.row time {font-size:12px;min-width:5ch;text-align:right}
+.project {max-width:27%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;
+  font-size:12px;color:var(--soft);background:var(--hover);padding:2px 7px;border-radius:5px}
+.title {flex:1;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0}
+.row:focus-visible,.row[aria-current] {color:var(--green);background:var(--wash)}
+@media (hover:hover) {
+  button:enabled:hover {background:var(--hover);color:var(--ink)}
+  .row:hover,.row:hover svg,.row:hover time {background:var(--wash);color:var(--green)}
+}
+@media (min-width:780px) {
+  #days {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,50px)}
+  header {padding-bottom:20px}
+}
+@media (max-width:410px) {
+  .row {gap:7px;padding-left:6px;min-height:42px}
+  .row svg {display:none}
+  .day-toggle {gap:6px}
+  .project {max-width:25%}
+  .heading {gap:2px}
+}
+@media (max-width:300px) {h2 time {display:none}}
+@media (pointer:coarse) {button,.row {min-height:44px}}
+@media (prefers-reduced-motion:no-preference) {
+  .chevron {transition:transform .15s ease}
+  #refresh:disabled svg {animation:spin 1s linear infinite}
+  @keyframes spin {to {transform:rotate(360deg)}}
+}
